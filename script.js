@@ -1,7 +1,6 @@
-// Contact form: paste a free Web3Forms access key here to deliver messages
-// straight to your inbox. Until then the form opens the visitor's email app.
-const WEB3FORMS_KEY = '';
-const MY_EMAIL = 'tharakaariyarathna04@gmail.com';
+// Contact form: messages are delivered to Tharaka's inbox by Web3Forms.
+// This access key is public by design: it can only send messages to him.
+const WEB3FORMS_KEY = 'fe06534d-bee0-495d-b5ed-9e7ac9521872';
 
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,12 +45,6 @@ const MY_EMAIL = 'tharakaariyarathna04@gmail.com';
     if (data.get('botcheck')) return;
     const name = data.get('name'), email = data.get('email'), message = data.get('message');
 
-    if (!WEB3FORMS_KEY) {
-      const body = encodeURIComponent(message + '\n\n' + name + ' (' + email + ')');
-      location.href = 'mailto:' + MY_EMAIL + '?subject=' + encodeURIComponent('Portfolio message from ' + name) + '&body=' + body;
-      status.textContent = 'Opening your email app…';
-      return;
-    }
     const btn = form.querySelector('button');
     btn.disabled = true; status.textContent = 'sending…';
     try {
@@ -65,7 +58,7 @@ const MY_EMAIL = 'tharakaariyarathna04@gmail.com';
       form.reset();
       status.textContent = '✓ message sent. thanks, I\'ll reply soon.';
     } catch (e) {
-      status.textContent = 'Could not send right now. Please email ' + MY_EMAIL;
+      status.textContent = 'Could not send right now. Please try again, or message me on LinkedIn.';
     } finally { btn.disabled = false; }
   });
 })();
